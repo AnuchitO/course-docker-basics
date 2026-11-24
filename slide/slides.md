@@ -762,7 +762,7 @@ docker run -d --name web -p 3000:80 tree-web
 <div v-click class="see">
   <div class="h">YOU SHOULD SEE</div>
   Open <b>http://localhost:3000</b>
-  <div class="mt-2">A cherry-blossom tree appears. Type a link and the QR code and the tree work, with 3 flower colours. Now press <b>Save</b> or open the <b>Gallery</b>:</div>
+  <div class="mt-2">A cherry-blossom tree appears. Type a link and the QR code works. Under the logo it says <b>a QR code you can grow</b>. Now press <b>Save</b> or open the <b>Gallery</b>:</div>
   <div class="out mt-1">API not reachable</div>
   <div class="mt-3 text-sm opacity-70">There is no API in this image: only <code>index.html</code> and nginx. First, let's change the page.</div>
 </div>
@@ -781,11 +781,11 @@ docker run -d --name web -p 3000:80 tree-web
 <div>
 
 <div v-click="1">
-<div class="small mb-1"><b>A</b> · Add a 4th flower colour in <code>web/index.html</code> (line 196). This is the <code>Step 1b</code> commit</div>
+<div class="small mb-1"><b>A</b> · Change the text under the logo in <code>web/index.html</code> (line 109). This is the <code>Step 1b</code> commit</div>
 
 ```diff
-- let SWATCHES = ['#e98aab','#a57ad6','#e0473c'];
-+ let SWATCHES = ['#e98aab','#a57ad6','#e0473c','#f5b301'];
+- <small>a QR code you can grow</small>
++ <small>served from my own image</small>
 ```
 
 </div>
@@ -817,13 +817,13 @@ docker images tree-web
 
 <div v-click="2" class="see">
   <div class="h">B · YOU SHOULD SEE</div>
-  Refresh <b>http://localhost:3000</b>: still <b>3</b> colours.
+  Refresh <b>http://localhost:3000</b>: the logo still says <b>a QR code you can grow</b>.
   <div class="mt-2 text-sm opacity-80">The image is a <b>snapshot</b>: <code>index.html</code> was copied in when we built it. Editing the file on your laptop, or restarting the container, changes nothing.</div>
 </div>
 
 <div v-click="3" class="see mt-3">
   <div class="h">C · YOU SHOULD SEE</div>
-  Refresh again: <b>4</b> colours.
+  Refresh again: the logo says <b>served from my own image</b>.
   <div class="out mt-1">REPOSITORY&nbsp;&nbsp;TAG<br>tree-web&nbsp;&nbsp;&nbsp;&nbsp;v2<br>tree-web&nbsp;&nbsp;&nbsp;&nbsp;latest</div>
   <div class="mt-2 text-sm opacity-80">New code means a <b>new image</b>, and a new container from it. The old image is untouched.</div>
 </div>
