@@ -322,13 +322,13 @@ class: text-center
 
 <Laptop name="Host Machine" width="640px" class="mt-4">
   <div class="flex items-center gap-6">
-    <div class="flex flex-col gap-2">
-      <div v-click class="chip">📄 Dockerfile</div>
-      <div v-click class="chip flex-col" style="padding: .4rem .6rem; border-radius: 12px"><img src="/img/photo-stamp.jpg" style="height: 5.5rem; width: 5.5rem; object-fit: cover; border-radius: 8px" /><span class="mt-1">image</span></div>
+    <div class="flex flex-col gap-2 shrink-0">
+      <div v-click class="chip whitespace-nowrap">📄 Dockerfile</div>
+      <div v-click class="chip !inline-flex flex-col items-center text-center" style="padding: .4rem .6rem; border-radius: 12px"><img src="/img/stamp-only.png" style="height: 6rem; width: auto" /><span class="mt-1">image</span></div>
     </div>
     <div v-click class="arrow">→</div>
-    <div class="grid grid-cols-3 gap-3">
-      <Ctr v-for="n in 12" :key="n" v-click />
+    <div class="grid grid-cols-4 gap-x-4 gap-y-3">
+      <Ctr v-for="n in 12" :key="n" v-click stamped />
     </div>
   </div>
 </Laptop>
@@ -351,7 +351,7 @@ class: text-center
           v-motion :initial="{ y: 30, opacity: 0 }" :enter="{ y: 0, opacity: 1, transition: { delay: 120 * i } }"
           :style="{ '--d': (0.6 + 0.12 * i) + 's' }">
     <template #person><Person :skin="p.skin" :hair="p.hair" :shirt="p.shirt" :hair-style="p.style" /></template>
-    <div class="chip" style="padding: .2rem .6rem .2rem .25rem"><img src="/img/photo-stamp.jpg" style="height: 2.2rem; width: 2.2rem; object-fit: cover; border-radius: 6px; display: inline-block; vertical-align: middle; margin-right: .4rem" />image</div><Ctr />
+    <div class="chip" style="display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .8rem .25rem .45rem; border-radius: 12px"><img src="/img/stamp-only.png" style="height: 1.9rem; width: auto" />image</div><Ctr />
   </Laptop>
 </div>
 
@@ -384,7 +384,7 @@ layout: center
   <div v-click class="card text-center min-w-0 flex flex-col">
     <div class="text-sm font-700" style="color: var(--m)">STEP 2</div>
     <div class="text-3xl font-800 mt-1">Image</div>
-    <div class="h-24 flex items-center justify-center"><img src="/img/photo-stamp.jpg" style="border-radius:8px; height: 6rem; width: auto" /></div>
+    <div class="h-24 flex items-center justify-center"><img src="/img/stamp-only.png" style="height: 6rem; width: auto" /></div>
     <div class="text-sm">Everything is saved as a <b>stamp</b>.</div>
     <div class="mt-auto pt-3"><span class="chip">Save</span></div>
   </div>
@@ -467,7 +467,7 @@ CMD ["./api"]
 
 <div class="text-2xl font-700 leading-snug">A <span class="gradient-text">stamp</span> of your app,<br>built from <b>layers</b>.</div>
 
-<div class="mt-3 flex items-center gap-3"><img src="/img/photo-stamp.jpg" style="height: 10rem; width: auto; border-radius: 10px" /><div class="small" style="max-width: 9rem">one stamp,<br>press it as often<br>as you like</div></div>
+<div class="mt-3 flex items-center gap-3"><img src="/img/stamp-only.png" style="height: 10rem; width: auto" /><div class="small" style="max-width: 9rem">one stamp,<br>press it as often<br>as you like</div></div>
 
 <div class="mt-5 flex flex-col gap-3">
   <div v-click="5" class="flex items-center gap-3"><span class="text-3xl">🔒</span><div><b>Read-only</b><div class="small">a finished image never changes</div></div></div>
@@ -478,7 +478,7 @@ CMD ["./api"]
 </div>
 
 <div class="relative">
-  <div v-click="5" class="image-tag"><span><img src="/img/icon-stamp.jpg" style="height:1.5em;width:1.5em;object-fit:cover;border-radius:50%;display:inline-block;vertical-align:-0.35em" /></span> magic-api:1.0</div>
+  <div v-click="5" class="image-tag"><span><img src="/img/stamp-only.png" style="height:1.7em;width:auto;display:inline-block;vertical-align:-0.45em" /></span> tree-api:1.0</div>
   <div class="image-stack" :class="{ sealed: $clicks >= 5 }">
     <div v-click="1" class="layer l1"><span class="who">base OS + Go</span><code>FROM golang:1.25-alpine</code></div>
     <div v-click="2" class="layer l2"><span class="who">dependencies</span><code>RUN go mod download</code></div>
@@ -495,9 +495,9 @@ CMD ["./api"]
 # Container <span class="opacity-50">?</span>
 
 <div class="flex items-center justify-center gap-8 mt-2">
-  <div class="card glow text-center"><div class="text-5xl"><img src="/img/icon-stamp.jpg" style="height:1.5em;width:1.5em;object-fit:cover;border-radius:50%;display:inline-block;vertical-align:-0.35em" /></div><div class="font-700">image</div></div>
+  <div class="card glow text-center"><div class="text-5xl"><img src="/img/stamp-only.png" style="height:1.7em;width:auto;display:inline-block;vertical-align:-0.45em" /></div><div class="font-700">image</div></div>
   <div class="arrow">→</div>
-  <ContainerBig name="magic-api" :open="$clicks >= 1" :width="400" />
+  <ContainerBig name="tree-api" :open="$clicks >= 1" :width="400" />
 </div>
 
 <div v-click="1" class="mt-4 text-center"><span class="chip">docker run</span> — the doors open and the app starts</div>
@@ -583,7 +583,7 @@ docker exec ticket cat /note.txt
 
 <div class="min-w-0 flex flex-col items-center gap-2">
 
-  <div class="card glow text-center" style="padding: .5rem 1.4rem"><span class="text-3xl"><img src="/img/icon-stamp.jpg" style="height:1.5em;width:1.5em;object-fit:cover;border-radius:50%;display:inline-block;vertical-align:-0.35em" /></span> <b>stamp = image: alpine</b></div>
+  <div class="card glow text-center" style="padding: .5rem 1.4rem"><span class="text-3xl"><img src="/img/stamp-only.png" style="height:1.7em;width:auto;display:inline-block;vertical-align:-0.45em" /></span> <b>stamp = image: alpine</b></div>
   <div class="arrow" style="transform: rotate(90deg); animation: none">→</div>
 
   <div class="grid grid-cols-2 gap-3 w-full">
@@ -649,7 +649,7 @@ docker exec postcard cat /note.txt
 
 <div class="min-w-0 flex flex-col items-center gap-2">
 
-  <div class="card glow text-center" style="padding: .5rem 1.4rem"><span class="text-3xl"><img src="/img/icon-stamp.jpg" style="height:1.5em;width:1.5em;object-fit:cover;border-radius:50%;display:inline-block;vertical-align:-0.35em" /></span> <b>stamp = image: alpine</b> <span class="small">(never changed)</span></div>
+  <div class="card glow text-center" style="padding: .5rem 1.4rem"><span class="text-3xl"><img src="/img/stamp-only.png" style="height:1.7em;width:auto;display:inline-block;vertical-align:-0.45em" /></span> <b>stamp = image: alpine</b> <span class="small">(never changed)</span></div>
 
   <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 w-full mt-2">
     <div class="card text-center">
@@ -728,22 +728,30 @@ docker run -d --restart unless-stopped \
 # Step 1 · Run your first container
 
 <Stepper :n="1" class="absolute top-6 right-10" />
+<div class="absolute top-[4.4rem] right-10 small opacity-70">get this step: <code>git checkout step-1</code></div>
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-4">
 
 <div>
 
-```bash {1|2}
-docker build -t magic-web ./web
-docker run -d --name web -p 3000:80 magic-web
+<div class="small mb-1"><code>web/Dockerfile</code>: just the page, nothing else yet</div>
+
+```dockerfile
+FROM nginx:1.31.9-alpine3.24
+COPY index.html og.svg /usr/share/nginx/html/
 ```
 
-<div class="mt-4 text-sm opacity-80 leading-relaxed">
+```bash {1|2}
+docker build -t tree-web ./web
+docker run -d --name web -p 3000:80 tree-web
+```
+
+<div class="mt-3 text-sm opacity-80 leading-relaxed">
 <code>-d</code> run in the background · <code>--name</code> give it a name<br>
 <code>-p 3000:80</code> <b>host</b> port 3000 → <b>container</b> port 80
 </div>
 
-<div class="mt-5"><span class="try">⏸ Pause &amp; try</span></div>
+<div class="mt-4"><span class="try">⏸ Pause &amp; try</span></div>
 
 </div>
 
@@ -752,24 +760,90 @@ docker run -d --name web -p 3000:80 magic-web
   Open <b>http://localhost:3000</b>
   <div class="mt-2">A cherry-blossom tree appears. Type a link and the QR code and the tree work, with 3 flower colours. Now press <b>Save</b> or open the <b>Gallery</b>:</div>
   <div class="out mt-1">API not reachable</div>
-  <div class="mt-3 text-sm opacity-70">One container works alone. Anything that needs to <b>remember</b> or <b>count</b> has nobody to ask yet.</div>
+  <div class="mt-3 text-sm opacity-70">There is no API in this image: only <code>index.html</code> and nginx. First, let's change the page.</div>
 </div>
 
 </div>
 
 ---
 
+# Step 1 · Change the page, then rebuild
+
+<Stepper :n="1" class="absolute top-6 right-10" />
+<div class="absolute top-[4.4rem] right-10 small opacity-70">get this step: <code>git checkout step-1b</code></div>
+
+<div class="grid grid-cols-[1.25fr_1fr] gap-8 mt-3">
+
+<div>
+
+<div v-click="1">
+<div class="small mb-1"><b>A</b> · Add a 4th flower colour in <code>web/index.html</code> (line 263). This is the <code>Step 1b</code> commit</div>
+
+```diff
+- let SWATCHES = ['#e98aab','#a57ad6','#e0473c'];
++ let SWATCHES = ['#e98aab','#a57ad6','#e0473c','#f5b301'];
+```
+
+</div>
+
+<div v-click="2" class="mt-3">
+<div class="small mb-1"><b>B</b> · Run it again</div>
+
+```bash
+docker restart web
+```
+
+</div>
+
+<div v-click="3" class="mt-3">
+<div class="small mb-1"><b>C</b> · Build a <b>new image</b> and run that one</div>
+
+```bash
+docker build -t tree-web:v2 ./web
+docker rm -f web
+docker run -d --name web -p 3000:80 tree-web:v2
+docker images tree-web
+```
+
+</div>
+
+</div>
+
+<div>
+
+<div v-click="2" class="see">
+  <div class="h">B · YOU SHOULD SEE</div>
+  Refresh <b>http://localhost:3000</b>: still <b>3</b> colours.
+  <div class="mt-2 text-sm opacity-80">The image is a <b>snapshot</b>: <code>index.html</code> was copied in when we built it. Editing the file on your laptop, or restarting the container, changes nothing.</div>
+</div>
+
+<div v-click="3" class="see mt-3">
+  <div class="h">C · YOU SHOULD SEE</div>
+  Refresh again: <b>4</b> colours.
+  <div class="out mt-1">REPOSITORY&nbsp;&nbsp;TAG<br>tree-web&nbsp;&nbsp;&nbsp;&nbsp;v2<br>tree-web&nbsp;&nbsp;&nbsp;&nbsp;latest</div>
+  <div class="mt-2 text-sm opacity-80">New code means a <b>new image</b>, and a new container from it. The old image is untouched.</div>
+</div>
+
+</div>
+
+</div>
+
+<div v-click="4" class="mt-4 text-center text-lg">Save still says <b>API not reachable</b>. We need a second container: the API.</div>
+
+---
+
 # Step 2 · A second container: the API
 
 <Stepper :n="2" class="absolute top-6 right-10" />
+<div class="absolute top-[4.4rem] right-10 small opacity-70">get this step: <code>git checkout step-2</code></div>
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-4">
 
 <div>
 
 ```bash {1|2|3}
-docker build -t magic-api ./api
-docker run -d --name api -p 8080:8080 magic-api
+docker build -t tree-api ./api
+docker run -d --name api -p 8080:8080 tree-api
 curl localhost:8080/api/health
 ```
 
@@ -795,14 +869,15 @@ The Go API starts on its own, with built-in themes and <b>no database</b>.
 # Step 3 · Point the web at the API
 
 <Stepper :n="3" class="absolute top-6 right-10" />
+<div class="absolute top-[4.4rem] right-10 small opacity-70">get this step: <code>git checkout step-3</code></div>
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-4">
 
 <div>
 
-<div class="small mb-1">The API answers on <code>localhost:8080</code>, so tell the web <code>web/Dockerfile</code>:</div>
+<div class="small mb-1">The API answers on <code>localhost:8080</code>, so give <code>web/Dockerfile</code> an nginx config that forwards <code>/api</code> there:</div>
 
-```dockerfile {2}
+```dockerfile {2-3}
 FROM nginx:1.31.9-alpine3.24
 ENV API_URL=http://localhost:8080
 COPY nginx.conf.template /etc/nginx/templates/default.conf.template
@@ -811,8 +886,8 @@ COPY index.html og.svg /usr/share/nginx/html/
 
 ```bash {1|2|3|4}
 docker rm -f web
-docker build -t magic-web ./web
-docker run -d --name web -p 3000:80 magic-web
+docker build -t tree-web ./web
+docker run -d --name web -p 3000:80 tree-web
 curl -i localhost:3000/api/health
 ```
 
@@ -912,6 +987,7 @@ DATABASE_URL=postgres://…@host.docker.internal:5432/…
 # Step 4 · Write it down: Docker Compose
 
 <Stepper :n="4" class="absolute top-6 right-10" />
+<div class="absolute top-[4.4rem] right-10 small opacity-70">get this step: <code>git checkout step-4</code></div>
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-6 mt-2">
 
@@ -922,15 +998,15 @@ services:
   web:
     build: ./web
     ports: ["3000:80"]
-    networks: [magic]
+    networks: [tree]
     depends_on: [api]
   api:
     build: ./api
     networks:
-      magic:
+      tree:
         aliases: [api]
 networks:
-  magic:
+  tree:
 ```
 
 </div>
@@ -938,11 +1014,11 @@ networks:
 <div>
 
 <div v-click="1" class="card">
-  <b>web</b>: same image, same port <code>3000:80</code>, and it joins the private network <code>magic</code>.
+  <b>web</b>: same image, same port <code>3000:80</code>, and it joins the private network <code>tree</code>.
 </div>
 
 <div v-click="2" class="card glow mt-3">
-  <b>api</b> joins the same network and answers to the <b>alias</b> <code>api</code>. Any container on <code>magic</code> can call <code>http://api:8080</code>.
+  <b>api</b> joins the same network and answers to the <b>alias</b> <code>api</code>. Any container on <code>tree</code> can call <code>http://api:8080</code>.
   <div class="small mt-1">No <code>ports:</code>: only <b>web</b> is open to your laptop.</div>
 </div>
 
@@ -964,7 +1040,7 @@ networks:
 
   <div class="text-center font-700 opacity-70">On the command line</div><div></div><div class="text-center font-700 opacity-70">In <code>docker-compose.yml</code></div>
 
-  <div v-click="1"><div class="card min-w-0 flex items-baseline gap-3" style="padding: .4rem .9rem"><code>docker build -t magic-web ./web</code><span class="small">make the image</span></div></div>
+  <div v-click="1"><div class="card min-w-0 flex items-baseline gap-3" style="padding: .4rem .9rem"><code>docker build -t tree-web ./web</code><span class="small">make the image</span></div></div>
   <div v-click="1" class="arrow">→</div>
   <div v-click="1"><div class="card glow min-w-0 flex items-baseline gap-3" style="padding: .4rem .9rem"><code>build: ./web</code><span class="small">same folder, same Dockerfile</span></div></div>
 
@@ -992,7 +1068,7 @@ networks:
 
   <div class="text-center font-700 opacity-70">On the command line</div><div></div><div class="text-center font-700 opacity-70">In <code>docker-compose.yml</code></div>
 
-  <div v-click="1"><div class="card min-w-0 flex items-baseline gap-3" style="padding: .4rem .9rem"><code>docker build -t magic-api ./api</code><span class="small">make the image</span></div></div>
+  <div v-click="1"><div class="card min-w-0 flex items-baseline gap-3" style="padding: .4rem .9rem"><code>docker build -t tree-api ./api</code><span class="small">make the image</span></div></div>
   <div v-click="1" class="arrow">→</div>
   <div v-click="1"><div class="card glow min-w-0 flex items-baseline gap-3" style="padding: .4rem .9rem"><code>build: ./api</code><span class="small">same folder, same Dockerfile</span></div></div>
 
@@ -1066,7 +1142,7 @@ curl localhost:3000/api/health
 ```
 
 <div v-click="2" class="out mt-3" style="font-size: .8rem; line-height: 1.35">
-Network demo_magic&nbsp;&nbsp;Created<br>
+Network demo_tree&nbsp;&nbsp;Created<br>
 Container demo-api-1&nbsp;&nbsp;Started<br>
 Container demo-web-1&nbsp;&nbsp;Started
 </div>
@@ -1095,6 +1171,7 @@ demo-web-1&nbsp;&nbsp;web&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Up 7 seconds
 # Step 5 · Add the database
 
 <Stepper :n="5" class="absolute top-6 right-10" />
+<div class="absolute top-[4.4rem] right-10 small opacity-70">get this step: <code>git checkout step-5</code></div>
 
 <div class="grid grid-cols-[1.35fr_1fr] gap-6 mt-2">
 
@@ -1104,19 +1181,19 @@ demo-web-1&nbsp;&nbsp;web&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Up 7 seconds
   api:
     build: ./api
     environment:
-      DATABASE_URL: postgres://magic:magic@db:5432/magictree?sslmode=disable
+      DATABASE_URL: postgres://magic:magictree@db:5432/treedb?sslmode=disable
     depends_on: { db: { condition: service_healthy } }
     networks: ...
   db:
     image: postgres:18-alpine3.24
     environment:
       POSTGRES_USER: magic
-      POSTGRES_PASSWORD: magic
-      POSTGRES_DB: magictree
+      POSTGRES_PASSWORD: magictree
+      POSTGRES_DB: treedb
     volumes:
       - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck: ...
-    networks: [magic]
+    networks: [tree]
 ```
 
 <div class="mt-3"><span class="try">⏸ Pause &amp; try</span> <code class="ml-2">docker compose up -d</code></div>
@@ -1256,6 +1333,7 @@ curl localhost:3000/api/health
 # Step 6 · Keep the data: a volume
 
 <Stepper :n="6" class="absolute top-6 right-10" />
+<div class="absolute top-[4.4rem] right-10 small opacity-70">get this step: <code>git checkout step-6</code></div>
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-6 mt-2">
 
@@ -1358,6 +1436,7 @@ docker compose down -v
 # Step 7 · Scale the API
 
 <Stepper :n="7" class="absolute top-6 right-10" />
+<div class="absolute top-[4.4rem] right-10 small opacity-70">get this step: <code>git checkout step-7</code></div>
 
 <div class="grid grid-cols-[1.2fr_1fr] gap-8 mt-4">
 
