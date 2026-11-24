@@ -781,7 +781,7 @@ docker run -d --name web -p 3000:80 tree-web
 <div>
 
 <div v-click="1">
-<div class="small mb-1"><b>A</b> · Add a 4th flower colour in <code>web/index.html</code> (line 263). This is the <code>Step 1b</code> commit</div>
+<div class="small mb-1"><b>A</b> · Add a 4th flower colour in <code>web/index.html</code> (line 196). This is the <code>Step 1b</code> commit</div>
 
 ```diff
 - let SWATCHES = ['#e98aab','#a57ad6','#e0473c'];
