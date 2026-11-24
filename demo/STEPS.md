@@ -1,6 +1,6 @@
 # Demo script: from one container to a full stack
 
-Walk through it commit by commit (`git log --reverse --oneline`). One commit = one step = one slide (Step 1 to Step 7; Step 1b is a short extra slide).
+Walk through it commit by commit (`git log --reverse --oneline`). One commit = one step = one slide (Step 1 to Step 7; Step 1b is a short extra step right after Step 1).
 Run every command from this `demo/` folder.
 Each step says what it is **for**, what to **run** and what you should **see**.
 Only Step 3 fails on purpose, so that Step 4 has a reason to exist.
