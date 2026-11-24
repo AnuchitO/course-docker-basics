@@ -1,6 +1,6 @@
 # Demo script: from one container to a full stack
 
-Walk through it commit by commit (`git log --reverse --oneline`). One commit = one step = one slide (Step 1 to Step 7; Step 1b is a short extra step right after Step 1).
+Walk through it commit by commit (`git log --reverse --oneline`). One commit = one step = one slide (Step 1 to Step 7; Step 1b is a short extra slide).
 Run every command from this `demo/` folder.
 Each step says what it is **for**, what to **run** and what you should **see**.
 Only Step 3 fails on purpose, so that Step 4 has a reason to exist.
@@ -43,8 +43,6 @@ docker images tree-web
 ```
 
 **See:** after `docker restart web`, http://localhost:3000 still says **a QR code you can grow** under the logo (the file was copied into the image at build time). After the rebuild and `tree-web:v2`, it says **served from my own image**. `docker images tree-web` lists two images, `latest` (old) and `v2` (new). Save still says "API not reachable": that is why Step 2 adds the API.
-
----
 
 ---
 
