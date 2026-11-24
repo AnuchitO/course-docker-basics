@@ -611,37 +611,41 @@ docker exec ticket cat /note.txt
 
 # Containers are stateless
 
-<div class="text-lg opacity-80">Throw the postcard away and press a new one. <b>It starts blank, every time.</b></div>
+<div class="text-lg opacity-80">Throw a container away and make a new one from the same image. <b>It starts blank, every time.</b></div>
 
 <div class="grid grid-cols-[1.1fr_1fr] gap-6 mt-3">
 
 <div class="min-w-0 flex flex-col gap-2">
 
   <div v-click="1">
-    <div class="small mb-1"><b>4</b> · Throw <code>postcard</code> away</div>
+    <div class="small mb-1"><b>1</b> · Write a note inside a container, then read it</div>
 
 ```bash
-docker rm -f postcard
+docker run --name box alpine sh -c \
+  "echo hello > /note.txt && cat /note.txt"
 ```
+
+<div class="out" style="font-size: 1rem">hello</div>
 
   </div>
 
   <div v-click="2">
-    <div class="small mb-1"><b>5</b> · Press the same stamp again: a new <code>postcard</code></div>
+    <div class="small mb-1"><b>2</b> · Throw the container away</div>
 
 ```bash
-docker run -d --name postcard \
-  alpine sleep 3600
+docker rm box
 ```
 
   </div>
 
   <div v-click="3">
-    <div class="small mb-1"><b>6</b> · Look for the note again</div>
+    <div class="small mb-1"><b>3</b> · New container, same image: is the note there?</div>
 
 ```bash
-docker exec postcard cat /note.txt
+docker run --name box alpine cat /note.txt
 ```
+
+<div class="out" style="font-size: .9rem; word-break: normal">cat: can't open '/note.txt': No such file or directory</div>
 
   </div>
 
@@ -652,16 +656,16 @@ docker exec postcard cat /note.txt
   <div class="card glow text-center" style="padding: .5rem 1.4rem"><span class="text-3xl"><img src="/img/stamp-only.png" style="height:1.7em;width:auto;display:inline-block;vertical-align:-0.45em" /></span> <b>stamp = image: alpine</b> <span class="small">(never changed)</span></div>
 
   <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2 w-full mt-2">
-    <div class="card text-center">
-      <div class="font-700">old <code>postcard</code></div>
+    <div v-click="1" class="card text-center">
+      <div class="font-700">old <code>box</code></div>
       <div class="text-3xl mt-1">📝</div>
       <div class="small"><code>note.txt</code></div>
     </div>
-    <div v-click="1" class="text-3xl">🗑️</div>
-    <div v-click="2" class="card text-center">
-      <div class="font-700">new <code>postcard</code></div>
+    <div v-click="2" class="text-3xl">🗑️</div>
+    <div v-click="3" class="card text-center">
+      <div class="font-700">new <code>box</code></div>
       <div class="text-3xl mt-1 opacity-30">⬜</div>
-      <div v-click="3" class="label-bad mt-1">❌ file gone</div>
+      <div class="label-bad mt-1">❌ file gone</div>
     </div>
   </div>
 
@@ -669,9 +673,9 @@ docker exec postcard cat /note.txt
 
 </div>
 
-<div v-click="3" class="mt-3 text-center text-lg">The stamp is the <b>same every time</b>, so every new postcard starts the <b>same</b>: blank. Nothing you wrote is saved.</div>
+<div v-click="3" class="mt-3 text-center text-lg">The stamp is the <b>same every time</b>, so every new container starts the <b>same</b>: blank. Nothing you wrote is saved.</div>
 
-<div v-click="3" class="mt-1 text-center small">Need to keep data? That is what a <b>volume</b> is for (Step 6). Clean up: <code>docker rm -f postcard ticket</code></div>
+<div v-click="3" class="mt-1 text-center small">Need to keep data? That is what a <b>volume</b> is for (Step 6). Clean up: <code>docker rm box</code></div>
 
 ---
 
